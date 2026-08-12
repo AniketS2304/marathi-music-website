@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-devanagari: 'Noto Sans Devanagari', 'Tiro Devanagari Marathi', sans-serif;
+    --font-serif-dev: 'Rozha One', 'Tiro Devanagari Marathi', serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  body {
+    font-family: var(--font-devanagari);
+    background-color: #080308;
+    color: #f3f4f6;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Glassmorphism Player */
+.glass-player {
+  background: rgba(18, 12, 18, 0.72);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(168, 50, 77, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.glass-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Warm Marathi Accent Buttons */
+.btn-accent {
+  background: linear-gradient(135deg, #a82e44 0%, #7d1c32 100%);
+  box-shadow: 0 8px 25px rgba(168, 46, 68, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-accent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(168, 46, 68, 0.6);
+  background: linear-gradient(135deg, #be3853 0%, #90223a 100%);
+}
+
+.btn-accent-glow {
+  background: radial-gradient(circle, rgba(190, 56, 83, 0.9) 0%, rgba(125, 28, 50, 0.95) 100%);
+  box-shadow: 0 0 25px rgba(190, 56, 83, 0.6);
+}
+
+.btn-accent-glow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px rgba(220, 65, 96, 0.8);
+}
+
+/* Custom Audio Slider */
+input[type="range"] {
+  accent-color: #be3853;
+}
+
+/* Slow Cinematic Animations */
+@keyframes slowZoom {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.animate-slow-zoom {
+  animation: slowZoom 40s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.08); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 8s ease-in-out infinite;
+}
+
+/* Hide Scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Background Particle & Orb Animations */
+@keyframes floatParticle {
+  0% { transform: translateY(0px) translateX(0px); opacity: 0.2; }
+  50% { transform: translateY(-30px) translateX(15px); opacity: 0.7; }
+  100% { transform: translateY(-60px) translateX(-10px); opacity: 0; }
+}
+
+@keyframes pulseOrb {
+  0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.35; }
+  50% { transform: scale(1.15) translate(20px, -20px); opacity: 0.65; }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.15; transform: scale(0.9); }
+  50% { opacity: 0.85; transform: scale(1.15); }
+}
+
+.animate-float-slow {
+  animation: floatParticle 14s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: floatParticle 9s ease-in-out infinite;
+}
+
+.animate-orb-pulse {
+  animation: pulseOrb 16s ease-in-out infinite alternate;
+}
+
+.animate-shimmer {
+  animation: shimmer 4s ease-in-out infinite;
+}
+
